@@ -24,7 +24,7 @@ class KeyPairsController < ApplicationController
   # Constant-time comparison, and never an empty or missing secret.
   def authenticate
     secret = ENV['API_SECRET'].to_s
-    given = request.authorization.to_s[/\ABearer (.+)\z/, 1] || params[:api_id].to_s
+    given = request.authorization.to_s[/\ABearer (.+)\z/, 1].to_s
 
     authorized = secret.present? && ActiveSupport::SecurityUtils.secure_compare(given, secret)
     head :forbidden unless authorized

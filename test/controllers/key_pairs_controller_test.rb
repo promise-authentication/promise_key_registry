@@ -19,8 +19,6 @@ class KeyPairsControllerTest < ActionDispatch::IntegrationTest
     post '/key_pairs', headers: auth('wrong')
     assert_response :forbidden
 
-    post '/api/foo/key_pairs'
-    assert_response :forbidden
   end
 
   test 'refuses everything when no secret is configured' do
@@ -28,9 +26,6 @@ class KeyPairsControllerTest < ActionDispatch::IntegrationTest
 
     post '/key_pairs', headers: auth('')
     assert_response :forbidden
-
-    post '/api/key_pairs'
-    assert_response :not_found
   end
 
   test 'full circle with the secret in the Authorization header' do
@@ -55,9 +50,10 @@ class KeyPairsControllerTest < ActionDispatch::IntegrationTest
     assert_equal ['public_key', 'private_key'].sort, json.keys.sort
   end
 
-  test 'the legacy path with the secret still works during the switch' do
+  test 'the secret in the URL path is not accepted any more' do
     post "/api/#{@secret}/key_pairs"
-    assert_response :success
+    assert_response :not_found
+    assert_equal 0, KeyPair.count
   end
 
   test 'the secret is filtered from logged parameters' do
