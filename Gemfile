@@ -28,6 +28,10 @@ group :development, :test do
   # gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
 end
 
+group :test do
+  gem 'simplecov', require: false
+end
+
 group :development do
   # Use sqlite3 as the database for Active Record
   gem 'sqlite3' # , '~> 1.4'

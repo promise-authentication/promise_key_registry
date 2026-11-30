@@ -32,3 +32,6 @@
 /config/master.key
 
 production_env.yaml
+
+# Test coverage report (SimpleCov).
+/coverage
