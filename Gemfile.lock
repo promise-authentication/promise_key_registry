@@ -191,6 +191,7 @@ GEM
     reline (0.6.1)
       io-console (~> 0.5)
     securerandom (0.4.1)
+    simplecov (1.2.0)
     sqlite3 (2.6.0-aarch64-linux-gnu)
     sqlite3 (2.6.0-arm64-darwin)
     sqlite3 (2.6.0-x86_64-linux-gnu)
@@ -220,6 +221,7 @@ DEPENDENCIES
   puma
   rails (~> 8)
   rbnacl
+  simplecov
   sqlite3
 
 RUBY VERSION
