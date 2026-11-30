@@ -1,0 +1,29 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04 # ubuntu-latest (26.04) has no prebuilt Ruby 3.2.8 for setup-ruby
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install libsodium and libpq
+        run: sudo apt-get update && sudo apt-get install -y libsodium-dev libpq-dev
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true # Ruby version from .ruby-version
+
+      - name: Prepare database
+        run: bin/rails db:prepare
+        env:
+          RAILS_ENV: test
+
+      # GitHub sets CI=true, so SimpleCov enforces 100% line coverage once it's set up.
+      - name: Run tests
+        run: bin/rails test
