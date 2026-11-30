@@ -1,0 +1,25 @@
+name: Security audit
+
+# Fails when a gem has a known vulnerability. Runs weekly too, so a new
+# advisory against an unchanged lockfile is caught without a push.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1 # Ruby version from .ruby-version
+
+      - name: Ruby gems (bundle-audit)
+        run: |
+          gem install bundler-audit --no-document
+          bundle-audit check --update
